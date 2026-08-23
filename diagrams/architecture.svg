@@ -1,0 +1,73 @@
+<svg width="760" height="480" viewBox="0 0 760 480" xmlns="http://www.w3.org/2000/svg" role="img">
+  <title>Arquitetura do laboratório sysadmin-multiplatform-lab</title>
+  <desc>Windows host executando duas VMs CentOS (ares e zeus) em rede interna isolada; macOS conectado via SSH como equipo de prueba.</desc>
+
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M2 1L8 5L2 9" fill="none" stroke="#5f5e5a" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+    </marker>
+    <marker id="arrow-blue" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M2 1L8 5L2 9" fill="none" stroke="#185fa5" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+    </marker>
+  </defs>
+
+  <rect width="760" height="480" fill="#ffffff"/>
+
+  <!-- Windows host container -->
+  <rect x="40" y="40" width="430" height="360" rx="20" fill="#e6f1fb" stroke="#185fa5" stroke-width="1"/>
+  <text x="64" y="72" font-family="Helvetica, Arial, sans-serif" font-size="16" font-weight="600" fill="#042c53">Windows (host)</text>
+  <text x="64" y="92" font-family="Helvetica, Arial, sans-serif" font-size="12" fill="#0c447c">Hyper-V / VirtualBox + WSL2</text>
+
+  <!-- Rede interna isolada -->
+  <rect x="64" y="112" width="382" height="256" rx="12" stroke-dasharray="4 4" fill="none" stroke="#5f5e5a" stroke-width="1"/>
+  <text x="80" y="132" font-family="Helvetica, Arial, sans-serif" font-size="12" fill="#5f5e5a">rede interna / host-only — 192.168.56.0/24</text>
+
+  <!-- VM ares -->
+  <rect x="88" y="152" width="160" height="150" rx="12" fill="#e1f5ee" stroke="#0f6e56" stroke-width="1"/>
+  <text x="168" y="178" text-anchor="middle" font-family="Helvetica, Arial, sans-serif" font-size="14" font-weight="600" fill="#04342c">ares</text>
+  <text x="168" y="196" text-anchor="middle" font-family="Helvetica, Arial, sans-serif" font-size="11" fill="#0f6e56">CentOS Stream 9</text>
+  <text x="168" y="212" text-anchor="middle" font-family="Helvetica, Arial, sans-serif" font-size="11" fill="#0f6e56">192.168.56.10</text>
+  <text x="168" y="234" text-anchor="middle" font-family="Helvetica, Arial, sans-serif" font-size="11" fill="#085041">DNS master</text>
+  <text x="168" y="250" text-anchor="middle" font-family="Helvetica, Arial, sans-serif" font-size="11" fill="#085041">Apache (2 vhosts)</text>
+  <text x="168" y="266" text-anchor="middle" font-family="Helvetica, Arial, sans-serif" font-size="11" fill="#085041">MariaDB master</text>
+  <text x="168" y="282" text-anchor="middle" font-family="Helvetica, Arial, sans-serif" font-size="11" fill="#085041">SSH / Webmin</text>
+
+  <!-- VM zeus -->
+  <rect x="272" y="152" width="160" height="150" rx="12" fill="#e1f5ee" stroke="#0f6e56" stroke-width="1"/>
+  <text x="352" y="178" text-anchor="middle" font-family="Helvetica, Arial, sans-serif" font-size="14" font-weight="600" fill="#04342c">zeus</text>
+  <text x="352" y="196" text-anchor="middle" font-family="Helvetica, Arial, sans-serif" font-size="11" fill="#0f6e56">CentOS Stream 9</text>
+  <text x="352" y="212" text-anchor="middle" font-family="Helvetica, Arial, sans-serif" font-size="11" fill="#0f6e56">192.168.56.11</text>
+  <text x="352" y="234" text-anchor="middle" font-family="Helvetica, Arial, sans-serif" font-size="11" fill="#085041">DNS slave (zona escrava)</text>
+  <text x="352" y="250" text-anchor="middle" font-family="Helvetica, Arial, sans-serif" font-size="11" fill="#085041">MariaDB slave</text>
+  <text x="352" y="266" text-anchor="middle" font-family="Helvetica, Arial, sans-serif" font-size="11" fill="#085041">(replicação de ares)</text>
+  <text x="352" y="282" text-anchor="middle" font-family="Helvetica, Arial, sans-serif" font-size="11" fill="#085041">SSH / Webmin</text>
+
+  <!-- Arrow between ares and zeus (replication + AXFR) -->
+  <line x1="248" y1="200" x2="270" y2="200" stroke="#5f5e5a" stroke-width="1.2" marker-end="url(#arrow)"/>
+  <line x1="270" y1="230" x2="248" y2="230" stroke="#5f5e5a" stroke-width="1.2" marker-end="url(#arrow)"/>
+  <text x="259" y="192" text-anchor="middle" font-family="Helvetica, Arial, sans-serif" font-size="10" fill="#5f5e5a">DNS AXFR</text>
+  <text x="259" y="246" text-anchor="middle" font-family="Helvetica, Arial, sans-serif" font-size="10" fill="#5f5e5a">SQL repl.</text>
+
+  <!-- WSL2 box -->
+  <rect x="88" y="322" width="344" height="40" rx="10" fill="#eeedfe" stroke="#534ab7" stroke-width="1"/>
+  <text x="260" y="347" text-anchor="middle" font-family="Helvetica, Arial, sans-serif" font-size="12" fill="#26215c">WSL2 — scripts auxiliares / healthcheck a partir do Windows</text>
+
+  <!-- macOS box (equipo de prueba) -->
+  <rect x="540" y="150" width="180" height="160" rx="16" fill="#faece7" stroke="#993c1d" stroke-width="1"/>
+  <text x="630" y="182" text-anchor="middle" font-family="Helvetica, Arial, sans-serif" font-size="16" font-weight="600" fill="#4a1b0c">macOS</text>
+  <text x="630" y="200" text-anchor="middle" font-family="Helvetica, Arial, sans-serif" font-size="11" fill="#993c1d">equipo de prueba</text>
+  <text x="630" y="228" text-anchor="middle" font-family="Helvetica, Arial, sans-serif" font-size="11" fill="#712b13">ssh / nslookup</text>
+  <text x="630" y="246" text-anchor="middle" font-family="Helvetica, Arial, sans-serif" font-size="11" fill="#712b13">curl / mysql client</text>
+  <text x="630" y="264" text-anchor="middle" font-family="Helvetica, Arial, sans-serif" font-size="11" fill="#712b13">healthcheck.sh</text>
+  <text x="630" y="282" text-anchor="middle" font-family="Helvetica, Arial, sans-serif" font-size="11" fill="#712b13">gravação de tela</text>
+
+  <!-- Connection: macOS <-> rede interna -->
+  <line x1="470" y1="200" x2="538" y2="200" stroke="#185fa5" stroke-width="1.5" marker-end="url(#arrow-blue)"/>
+  <line x1="538" y1="250" x2="470" y2="250" stroke="#185fa5" stroke-width="1.5" marker-end="url(#arrow-blue)"/>
+  <text x="504" y="192" text-anchor="middle" font-family="Helvetica, Arial, sans-serif" font-size="10" fill="#0c447c">SSH / HTTP / DNS</text>
+  <text x="504" y="266" text-anchor="middle" font-family="Helvetica, Arial, sans-serif" font-size="10" fill="#0c447c">respostas</text>
+
+  <!-- Legend -->
+  <text x="40" y="430" font-family="Helvetica, Arial, sans-serif" font-size="11" fill="#5f5e5a">Rede interna isolada (host-only) — sem exposição à internet pública</text>
+  <text x="40" y="450" font-family="Helvetica, Arial, sans-serif" font-size="11" fill="#5f5e5a">Opcional: VPN leve (ex. Tailscale) entre Windows e macOS para acesso remoto real, sem abrir portas</text>
+</svg>

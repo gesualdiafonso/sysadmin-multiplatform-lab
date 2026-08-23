@@ -1,0 +1,15 @@
+# Segredos / dados sensíveis
+.env
+*.pem
+*.key
+id_rsa*
+*.sql
+*.log
+
+# Dumps e backups reais
+backups/
+dumps/
+
+# Sistema
+.DS_Store
+Thumbs.db
